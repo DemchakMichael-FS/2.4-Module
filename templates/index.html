@@ -1,0 +1,49 @@
+{% extends "base.html" %}
+
+{% block title %}Home - Auth0 Flask Demo{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-8">
+        <div class="text-center mb-5">
+            <h1 class="display-4">Welcome to Auth0 Flask Demo</h1>
+            <p class="lead">A demonstration of Auth0 integration with Flask and Gmail login</p>
+        </div>
+
+        {% if user %}
+            <div class="card">
+                <div class="card-body text-center">
+                    <h5 class="card-title">Hello, {{ nickname }}!</h5>
+                    {% if user.picture %}
+                        <img src="{{ user.picture }}" alt="Profile Picture" class="rounded-circle mb-3" width="80" height="80">
+                    {% endif %}
+                    <p class="card-text">You are successfully logged in with Auth0.</p>
+                    <div class="d-grid gap-2 d-md-block">
+                        <a href="{{ url_for('settings') }}" class="btn btn-primary">Go to Settings</a>
+                        <a href="{{ url_for('logout') }}" class="btn btn-outline-secondary">Logout</a>
+                    </div>
+                </div>
+            </div>
+        {% else %}
+            <div class="card">
+                <div class="card-body text-center">
+                    <h5 class="card-title">Please Log In</h5>
+                    <p class="card-text">To access the protected settings page, you need to log in with your Gmail account through Auth0.</p>
+                    <a href="{{ url_for('login') }}" class="btn btn-primary btn-lg">Login with Gmail</a>
+                </div>
+            </div>
+        {% endif %}
+
+        <div class="mt-4">
+            <h3>Features Demonstrated:</h3>
+            <ul class="list-group">
+                <li class="list-group-item">✅ Auth0 integration with Gmail login</li>
+                <li class="list-group-item">✅ Protected routes with session handling</li>
+                <li class="list-group-item">✅ JSON response parsing (nickname, picture)</li>
+                <li class="list-group-item">✅ Jinja template conditionals</li>
+                <li class="list-group-item">✅ Session persistence across requests</li>
+            </ul>
+        </div>
+    </div>
+</div>
+{% endblock %}

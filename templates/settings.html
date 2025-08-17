@@ -1,0 +1,80 @@
+{% extends "base.html" %}
+
+{% block title %}Settings - Auth0 Flask Demo{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-8">
+        <h1 class="mb-4">User Settings</h1>
+        
+        {% if nickname %}
+            <div class="card">
+                <div class="card-header">
+                    <h5 class="mb-0">Profile Information</h5>
+                </div>
+                <div class="card-body">
+                    <div class="row">
+                        <div class="col-md-4 text-center">
+                            {% if picture %}
+                                <img src="{{ picture }}" alt="Profile Picture" class="img-fluid rounded-circle mb-3" style="max-width: 150px;">
+                            {% else %}
+                                <div class="bg-secondary rounded-circle d-flex align-items-center justify-content-center mx-auto mb-3" style="width: 150px; height: 150px;">
+                                    <span class="text-white fs-1">{{ nickname[0].upper() }}</span>
+                                </div>
+                            {% endif %}
+                        </div>
+                        <div class="col-md-8">
+                            <table class="table table-borderless">
+                                <tr>
+                                    <td><strong>Nickname:</strong></td>
+                                    <td>{{ nickname }}</td>
+                                </tr>
+                                {% if email %}
+                                <tr>
+                                    <td><strong>Email:</strong></td>
+                                    <td>{{ email }}</td>
+                                </tr>
+                                {% endif %}
+                                {% if user.name and user.name != nickname %}
+                                <tr>
+                                    <td><strong>Full Name:</strong></td>
+                                    <td>{{ user.name }}</td>
+                                </tr>
+                                {% endif %}
+                                {% if user.sub %}
+                                <tr>
+                                    <td><strong>User ID:</strong></td>
+                                    <td><code>{{ user.sub }}</code></td>
+                                </tr>
+                                {% endif %}
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card mt-4">
+                <div class="card-header">
+                    <h5 class="mb-0">Session Data</h5>
+                </div>
+                <div class="card-body">
+                    <p class="text-muted">This data is stored in your session and parsed from the Auth0 JSON response:</p>
+                    <pre class="bg-light p-3 rounded"><code>{{ user | tojson(indent=2) }}</code></pre>
+                </div>
+            </div>
+
+            <div class="mt-4">
+                <a href="{{ url_for('index') }}" class="btn btn-secondary">Back to Home</a>
+                <a href="{{ url_for('logout') }}" class="btn btn-outline-danger">Logout</a>
+            </div>
+        {% else %}
+            <div class="alert alert-warning" role="alert">
+                <h4 class="alert-heading">No User Data Found</h4>
+                <p>It seems like you're not properly logged in or your session has expired.</p>
+                <hr>
+                <p class="mb-0">Please <a href="{{ url_for('login') }}" class="alert-link">log in again</a> to access your settings.</p>
+            </div>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}
